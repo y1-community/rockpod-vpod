@@ -6,7 +6,7 @@ RockPod is a Rockbox fork for iPod classic hardware. vPod lets it run on your In
 
 - Small site: https://y1-community.github.io/rockpod-vpod/
 - Preview release and `rom_y2.zip`: https://github.com/y1-community/rockpod-vpod/releases/tag/5.5
-- SHA-256 of `rom_y2.zip`: `de05e6b956c48c41fb6eee6a508ecdc5c6e232c2e46b93f6bfae664bc1f19ddb`
+- SHA-256 of `rom_y2.zip`: `f396ccba7a4638b65d66010995a5e51c95acdb70b531d20aad53d33b7caf5c8d`
 - Main project, documentation and progress: https://ryan-specter.github.io/y2linux-vpod/
 - How to get it: https://ryan-specter.github.io/y2linux-vpod/get/
 
