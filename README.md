@@ -1,10 +1,35 @@
-# Rockpod on an Innioasis Y2
+# RockPod on an Innioasis Y2
 
-One package that turns an Innioasis Y2 into an iPod classic running Rockpod. It uses Iridium and vPod.
+RockPod is a Rockbox fork for iPod classic hardware. vPod lets it run on your Innioasis Y2.
 
-**There is nothing to install yet.** The first preview development build appears under Releases once it has passed its tests in the virtual machine and on a real Y2.
+**Preview development build. Not a finished public release. Innioasis Updater entry: coming soon.**
 
-- Source code, documentation and progress: [y2linux-vpod](https://github.com/ryan-specter/y2linux-vpod)
-- Website: [Iridium and vPod](https://ryan-specter.github.io/y2linux-vpod/)
+- Small site: https://y1-community.github.io/rockpod-vpod/
+- Preview release and `rom_y2.zip`: https://github.com/y1-community/rockpod-vpod/releases/tag/5.5
+- SHA-256 of `rom_y2.zip`: `0950f18f4f4268a9f700079d70b3d88995e6cc5296de17b8f98d1ea6d2b245f2`
+- Main project, documentation and progress: https://ryan-specter.github.io/y2linux-vpod/
+- How to get it: https://ryan-specter.github.io/y2linux-vpod/get/
 
-Ryan Specter develops Iridium and vPod with the agentic development tools Claude, Antigravity, Freebuff and Grok Build. Rockpod is nuxcodes' version of Rockbox, which is made by the Rockbox contributors; this is not one of their releases.
+## Get it in Innioasis Updater
+
+**This is iPod classic firmware.** RockPod is made for iPod classic hardware. vPod lets it run on your Innioasis Y2, and Innioasis Updater installs it for you.
+
+1. Connect your Y2 to your computer and open Innioasis Updater.
+2. Choose RockPod in the firmware list for Y2.
+3. Click Install and leave the cable alone until the player finishes.
+
+**Coming Soon in Innioasis Updater.** Innioasis Updater releases are coming soon. Preview development builds for testers are in the release above. They are not the public Updater release yet.
+
+## What is inside
+
+- RockPod 5.5 for iPod classic 6G, run by vPod on the Y2.
+- Iridium and vPod support underneath.
+- A Rockbox fork with its own changes and look.
+
+## Status
+
+Preview package built from RockPod 5.5. Hardware verification is incomplete.
+
+RockPod is made by <a href="https://github.com/nuxcodes/rockpod">nuxcodes</a> at <a href="https://github.com/nuxcodes/rockpod">nuxcodes/rockpod</a>.
+
+Built by [Ryan Specter](https://ko-fi.com/teamslide) with agentic development tools Claude, Antigravity, Freebuff and Grok Build.
