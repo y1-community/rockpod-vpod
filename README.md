@@ -26,6 +26,12 @@ RockPod is a Rockbox fork for iPod classic hardware. vPod, the iPod Classic emul
 
 **Flash first. Then the card.** Installing RockPod writes the player and leaves the card as it is. A new card is wiped and repartitioned for vPod on the first start. Back up your music and files first. To run the questions again later, open Iridium Settings, Reset, Set up again. That keeps the music.
 
+## The Quick Menu on every firmware
+
+**Bluetooth and Wi-Fi add-ons are a work in progress.** On Rockbox and its forks, the Bluetooth and Wi-Fi add-ons are preview versions. They can change, and not every build carries every part yet.
+
+**Bluetooth, Wi-Fi and Audio Output settings are always close.** Hold **Menu/Back** and **Select/OK** together at any time, on any screen, on any firmware: iPod classic, RepriseOS, Rockbox, PodBox or RockPod. The Quick Menu opens over what you are doing. Turn the wheel to Bluetooth, Wi-Fi or Audio Output, press Select/OK to open it, then press Menu/Back to close the menu and go back. Your music keeps playing.
+
 ## What is inside
 
 - RockPod 5.5 for iPod classic 6G, run by vPod on the Y2.
@@ -68,7 +74,7 @@ The builder reads every firmware payload from the tree or the fetched inputs: th
 - Firmware-specific behaviour belongs in that firmware project, or in an ordinary extension/addon using the documented Linux bridge (`docs/IRIDIUM-REPRISE-BRIDGE.md` for RepriseOS, the Rockbox plugin API for Rockbox forks). The host does not patch a firmware's core.
 - Keep all bundled extensions and addons at the same latest revision in every flavour. A fix for one firmware must be checked against the others before release.
 - Official RepriseOS extensions come from the same catalog the RepriseOS Installer desktop app reads (`https://raw.githubusercontent.com/RepriseOS/extensions/catalog/catalog-v2.json`). Homebrew apps and games come from the same homebrew catalog the desktop app reads (`https://raw.githubusercontent.com/RepriseOS/homebrew/catalog/catalog-v1.json`). Our own extensions are packaged in `repriseOS-extensions/packages/` in this tree (primary) and the `y1-community/y2linux-vpod` mirror; they are not in either official catalog.
-- An extension release may carry a Linux payload (a rootfs tar.gz) for programs, scripts and dependencies. It self-stages with the extension, restores after a rootfs update and backs up replaced files. Rockbox add-ons are staged into each `.rockbox` profile that has a plugin loader (native plugins when the build's plugin ABI matches Rockbox 4.0, otherwise generated hypercall plugins). PodBox 26.12.19 has no plugin loader, so its host menu is reachable with Menu + Select only.
+- An extension release may carry a Linux payload (a rootfs tar.gz) for programs, scripts and dependencies. It self-stages with the extension, restores after a rootfs update and backs up replaced files. Rockbox add-ons are staged into each `.rockbox` profile that has a plugin loader (native plugins when the build's plugin ABI matches Rockbox 4.0, otherwise generated hypercall plugins). PodBox 26.12.19 has no plugin loader, so its host menu is reachable with Menu/Back + Select/OK only. The Bluetooth and Wi-Fi add-ons are a work in progress; Bluetooth, Wi-Fi and Audio Output settings are always in the Quick Menu on every firmware.
 - Get More > Update Extensions (RepriseOS), Iridium Get More and the Quick Menu update every installed extension, Linux payload and Rockbox add-on. The backend is `iridium-install --update-all` (bridge op 40 and runner op 40).
 - Click-wheel game zips download from `games/clickwheel-games` in [ryan-specter/y2linux-vpod](https://github.com/ryan-specter/y2linux-vpod), with [y1-community/y2linux-vpod](https://github.com/y1-community/y2linux-vpod) as the fallback.
 - Report issues and open pull requests in the main project; a flavour repo only carries its release asset, site and this README. Full extension, payload, Rockbox add-on and release docs are in `docs/EXTENSIONS.md`, `docs/EXPERIENCES.md` and `docs/PREVIEW.md` in the main tree, and on the [developer page](https://ryan-specter.github.io/y2linux-vpod/developers/).
