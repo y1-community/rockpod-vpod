@@ -6,10 +6,12 @@ RockPod is a Rockbox fork for iPod classic hardware. vPod, the iPod Classic emul
 
 - Small site: https://y1-community.github.io/rockpod-vpod/
 - Preview release and `rom_y2.zip`: https://github.com/y1-community/rockpod-vpod/releases/tag/5.5
-- SHA-256 of `rom_y2.zip`: `f5a043629d750527cddddb8095e914d12003e3b5aee5c04f8c5745e1b165df0e`
+- SHA-256 of `rom_y2.zip`: `6ac25f73d2d86d5cf285f331c12f54d01f0bf5a0dabdcb64b690c486bd22af61`
 - Main project, documentation and progress: https://ryan-specter.github.io/y2linux-vpod/
-- How to get it: https://ryan-specter.github.io/y2linux-vpod/get/
-- How it was made, for developers: https://ryan-specter.github.io/y2linux-vpod/how-it-was-built/
+- How to get it and all preview builds: https://ryan-specter.github.io/y2linux-vpod/get/#preview
+- For developers: https://ryan-specter.github.io/y2linux-vpod/developers/
+- Extension repository, Linux payloads and Update Extensions: https://github.com/ryan-specter/y2linux-vpod/blob/main/docs/EXTENSIONS.md
+- How it was made: https://ryan-specter.github.io/y2linux-vpod/how-it-was-built/
 
 ## Get it in Innioasis Updater
 
@@ -41,10 +43,13 @@ git clone https://github.com/ryan-specter/y2linux-vpod.git
 cd y2linux-vpod
 # Y2Linux 1.0 Beta 9.3.71, radio firmware, Rockbox/PodBox/RockPod and Classic inputs
 tools/fetch-first-install-inputs baseline-324
-# ARM binaries, host tools, RVX extension and Rockbox plugin builds (Linux with the cross compiler)
+# ARM binaries, host tools, RVX extensions and Rockbox plugin builds (Linux with the cross compiler)
 CROSS=arm-linux-gnueabihf- tools/build-poc.sh
-REPRISE_SDK=firmware/.cache/rvx-sdk tools/build-rvx repriseOS-extensions/extensions/credits
+tools/build-rvx --sdk firmware/.cache/rvx-sdk/repriseos-rvx-sdk-2.21.0 \
+  firmware/rvx/extension-manager
 make -C firmware/rockbox-plugins rocks
+# Pack our own extensions, Linux payloads and Rockbox add-ons into repriseOS-extensions/packages/
+python3 tools/pack-own-extensions
 # Build this flavour (output: firmware/out/<Package>-1.0.0-beta.9.3.71-r1-first-flash.zip)
 python3 firmware/make-flash-package.py --experience vpod-rockpod \
   --release firmware/.cache/ci-inputs/y2linux/Y2Linux-1.0.0-beta.9.3.71-first-install \
@@ -55,16 +60,18 @@ python3 firmware/make-flash-package.py --experience vpod-rockpod \
 
 Rename the built `<package>.zip` to `rom_y2.zip` when publishing it as a GitHub release asset for Innioasis Updater CE. The package folder also contains `MT6582_Android_scatter.txt` for SP Flash Tool (use **Download Only**) and `flash-mtkclient.py` for `mtkclient`.
 
-The builder reads every firmware payload from the tree or the fetched inputs: the Classic 2.0.5 OS and firmware partition, the RepriseOS body and its RVX extensions, the Rockbox family zips, the reviewed radio firmware and the pinned Y2Linux release. `--classic-fw` defaults to the file `tools/fetch-classic-firmware` verifies. To bundle a different Classic firmware, use `firmware/iridium-build.py` or `firmware/make-flash-package.py` with `--osos` and `--firmware` (and `--identity`); the full options are in `docs/EXPERIENCES.md`, `docs/CLASSIC-REPRISE.md` and `docs/PREVIEW.md`.
+The builder reads every firmware payload from the tree or the fetched inputs: the Classic 2.0.5 OS and firmware partition, the RepriseOS body and its RVX extensions, the Rockbox family zips, the reviewed radio firmware and the pinned Y2Linux release. It also stages `repriseOS-extensions/packages/` into `/data/podium/own-extensions/`, so every zip carries our own extension catalog, Linux payloads and Rockbox add-ons offline. `--classic-fw` defaults to the file `tools/fetch-classic-firmware` verifies. To bundle a different Classic firmware, use `firmware/iridium-build.py` or `firmware/make-flash-package.py` with `--osos` and `--firmware` (and `--identity`); the full options are in `docs/EXPERIENCES.md`, `docs/CLASSIC-REPRISE.md`, `docs/EXTENSIONS.md` and `docs/PREVIEW.md`.
 
 ## Contribute and keep flavours aligned
 
 - Make generic improvements upstream in [ryan-specter/y2linux-vpod](https://github.com/ryan-specter/y2linux-vpod). Do not fork the runner, host tools or shared extensions inside a flavour repository.
 - Firmware-specific behaviour belongs in that firmware project, or in an ordinary extension/addon using the documented Linux bridge (`docs/IRIDIUM-REPRISE-BRIDGE.md` for RepriseOS, the Rockbox plugin API for Rockbox forks). The host does not patch a firmware's core.
 - Keep all bundled extensions and addons at the same latest revision in every flavour. A fix for one firmware must be checked against the others before release.
-- Official RepriseOS extensions come from the same catalog the RepriseOS Installer desktop app reads (`https://raw.githubusercontent.com/RepriseOS/extensions/catalog/catalog-v2.json`). Homebrew apps and games come from the same homebrew catalog the desktop app reads (`https://raw.githubusercontent.com/RepriseOS/homebrew/catalog/catalog-v1.json`). Our own extensions are built in this tree and are not in either catalog.
+- Official RepriseOS extensions come from the same catalog the RepriseOS Installer desktop app reads (`https://raw.githubusercontent.com/RepriseOS/extensions/catalog/catalog-v2.json`). Homebrew apps and games come from the same homebrew catalog the desktop app reads (`https://raw.githubusercontent.com/RepriseOS/homebrew/catalog/catalog-v1.json`). Our own extensions are packaged in `repriseOS-extensions/packages/` in this tree (primary) and the `y1-community/y2linux-vpod` mirror; they are not in either official catalog.
+- An extension release may carry a Linux payload (a rootfs tar.gz) for programs, scripts and dependencies. It self-stages with the extension, restores after a rootfs update and backs up replaced files. Rockbox add-ons are copied into every `.rockbox` and `.rockbox-*` profile on the card and internal disk copy, so any Rockbox fork receives them.
+- Get More > Update Extensions (RepriseOS), Iridium Get More and the Quick Menu update every installed extension, Linux payload and Rockbox add-on. The backend is `iridium-install --update-all` (bridge op 40 and runner op 40).
 - Click-wheel game zips download from `games/clickwheel-games` in [ryan-specter/y2linux-vpod](https://github.com/ryan-specter/y2linux-vpod), with [y1-community/y2linux-vpod](https://github.com/y1-community/y2linux-vpod) as the fallback.
-- Report issues and open pull requests in the main project; a flavour repo only carries its release asset, site and this README.
+- Report issues and open pull requests in the main project; a flavour repo only carries its release asset, site and this README. Full extension, payload, Rockbox add-on and release docs are in `docs/EXTENSIONS.md`, `docs/EXPERIENCES.md` and `docs/PREVIEW.md` in the main tree, and on the [developer page](https://ryan-specter.github.io/y2linux-vpod/developers/).
 
 
 ## Status
