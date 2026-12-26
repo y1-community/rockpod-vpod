@@ -21,7 +21,7 @@ RockPod is a Rockbox fork for iPod classic hardware. vPod, the iPod Classic emul
 
 More firmwares will land in Innioasis Updater CE in the future. Preview builds for PodBox, RockPod, iPod classic and Iridium Full are on GitHub (see the main site).
 
-**Flash first. Then the card.** Installing RockPod writes the player and leaves the card as it is. A new card is wiped and repartitioned for vPod on the first start. Back up your music and files first. To run the questions again later, open Iridium Settings, Reset, Set up again. That keeps the music.
+**The card goes in last.** Take the microSD card out, install RockPod, and put the card in when the player has started and asks for it. A new card is erased and divided in two: one part for your iPod, one for the programs of the player’s own Linux. Copy your files off it first. A card that already holds a vPod is kept as it is. To run the questions again later, open Iridium Settings, Reset, Set up again. That keeps the music.
 
 ## The Quick Menu on every firmware
 
@@ -82,7 +82,7 @@ The builder reads every firmware payload from the tree or the fetched inputs: th
 
 ## Status
 
-Preview package built from RockPod 5.5. Hardware verification is incomplete.
+This is a preview, built from RockPod 5.5. It starts on the Y2, and not all of it has been tried there. The project website says what works and what still goes wrong.
 
 RockPod is made by <a href="https://github.com/nuxcodes/rockpod">nuxcodes</a> at <a href="https://github.com/nuxcodes/rockpod">nuxcodes/rockpod</a>.
 
