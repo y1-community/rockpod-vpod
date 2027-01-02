@@ -49,8 +49,8 @@ The zip is built from the main [vPod Linux tree](https://github.com/ryan-specter
 ```sh
 git clone https://github.com/ryan-specter/y2linux-vpod.git
 cd y2linux-vpod
-# Y2Linux 1.0 Beta 10.4.7, radio firmware, Rockbox/PodBox/RockPod and Classic inputs
-tools/fetch-first-install-inputs baseline-376
+# Y2Linux 1.0 Beta 10.6, radio firmware, Rockbox/PodBox/RockPod and Classic inputs
+tools/fetch-first-install-inputs baseline-384
 # ARM binaries, host tools, RVX extensions and Rockbox plugin builds (Linux with the cross compiler)
 CROSS=arm-linux-gnueabihf- tools/build-poc.sh
 tools/build-rvx --sdk firmware/.cache/rvx-sdk/repriseos-rvx-sdk-2.21.0 \
@@ -58,9 +58,9 @@ tools/build-rvx --sdk firmware/.cache/rvx-sdk/repriseos-rvx-sdk-2.21.0 \
 make -C firmware/rockbox-plugins rocks
 # Pack our own extensions, Linux payloads and Rockbox add-ons into repriseOS-extensions/packages/
 python3 tools/pack-own-extensions
-# Build this flavour (output: firmware/out/<Package>-1.0.0-beta.10.4.7-r1-first-flash.zip)
+# Build this flavour (output: firmware/out/<Package>-1.0.0-beta.10.6-r1-first-flash.zip)
 python3 firmware/make-flash-package.py --experience vpod-rockpod \
-  --release firmware/.cache/ci-inputs/y2linux/Y2Linux-1.0.0-beta.10.4.7-first-install \
+  --release firmware/.cache/ci-inputs/y2linux/Y2Linux-1.0.0-beta.10.6-first-install \
   --radio-firmware firmware/.cache/ci-inputs/radiofw \
   --classic-rockpod firmware/.cache/ci-inputs/rockpod-rockbox-ipod6g.zip \
   --no-owner-key --out firmware/out
